@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Woo — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --border: rgba(0,0,0,0.1);
+      --border-strong: rgba(0,0,0,0.2);
+      --text: #1a1a1a;
+      --muted: #666;
+      --hint: #999;
+      --accent: #1a1a1a;
+      --tag-bg: #efefec;
+      --tag-text: #555;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141414;
+        --surface: #1e1e1e;
+        --border: rgba(255,255,255,0.09);
+        --border-strong: rgba(255,255,255,0.18);
+        --text: #f0ede8;
+        --muted: #999;
+        --hint: #666;
+        --tag-bg: #2a2a2a;
+        --tag-text: #aaa;
+      }
+    }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+
+    /* ── Hero ── */
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--hint);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 42px;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .bio {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 1.75rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 0.5px solid var(--border-strong);
+      color: var(--muted);
+      background: var(--surface);
+      text-decoration: none;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .pill:hover { color: var(--text); border-color: var(--text); }
+
+    /* ── Section ── */
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--hint);
+      margin-bottom: 1rem;
+      padding-bottom: 8px;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    /* ── Projects ── */
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 500px) {
+      .projects { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: var(--border-strong); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .card-arrow {
+      font-size: 14px;
+      color: var(--hint);
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 100px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border: 0.5px solid var(--border);
+    }
+
+    /* ── Experience ── */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .exp-item { display: flex; flex-direction: column; gap: 4px; }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .exp-company {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .exp-date {
+      font-size: 11px;
+      color: var(--hint);
+    }
+
+    .exp-role {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .exp-bullets li {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .exp-bullets li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--hint);
+    }
+
+    /* ── Skills ── */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 2.5rem;
+    }
+
+    .skill {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 0.5px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    .divider { height: 0.5px; background: var(--border); margin: 2rem 0 1.5rem; }
+
+    footer {
+      font-size: 11px;
+      color: var(--hint);
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <p class="eyebrow">portfolio</p>
+  <h1>David Woo<br><em>& the data behind it</em></h1>
+  <p class="bio">
+    Business Intelligence Analyst with 3+ years turning SQL, Python, and dashboards into decisions.
+    Based in Seattle. Currently at CostQuest Associates.
+  </p>
+
+  <div class="links">
+    <a class="pill" href="https://github.com/savwoo" target="_blank" rel="noopener">
+      ⌥ github.com/savwoo
+    </a>
+    <a class="pill" href="https://www.linkedin.com/in/david-woohyuk" target="_blank" rel="noopener">
+      ↗ linkedin
+    </a>
+    <a class="pill" href="mailto:david.woo@wsu.edu">
+      ✉ david.woo@wsu.edu
+    </a>
+  </div>
+
+  <!-- Projects -->
+  <p class="section-label">Projects</p>
+  <div class="projects">
+
+    <a class="card" href="https://dashboard-w3gypfbnddjy4getkscygq.streamlit.app/" target="_blank" rel="noopener">
+      <div class="card-header">
+        <span class="card-title">Valorant Dashboard</span>
+        <span class="card-arrow">↗</span>
+      </div>
+      <p class="card-desc">Interactive Streamlit dashboard analyzing Valorant gameplay data. Explore agent stats, match trends, and performance metrics.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">Pandas</span>
+      </div>
+    </a>
+
+    <a class="card" href="https://supply-chain-project-9exjq5ke7cxza6w2trnxgz.streamlit.app/" target="_blank" rel="noopener">
+      <div class="card-header">
+        <span class="card-title">Supply Chain Disruption</span>
+        <span class="card-arrow">↗</span>
+      </div>
+      <p class="card-desc">Dashboard tracking and visualizing supply chain disruption signals. Built to surface risk patterns and operational bottlenecks.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">ETL</span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Experience -->
+  <p class="section-label">Experience</p>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-company">CostQuest Associates</span>
+        <span class="exp-date">08/2024 – 05/2026</span>
+      </div>
+      <p class="exp-role">Business Intelligence Analyst · Seattle, WA</p>
+      <ul class="exp-bullets">
+        <li>Built and managed PowerBI and Metabase dashboards, migrating manual Excel workflows and saving 60 hours monthly.</li>
+        <li>Delivered SQL-based analyses that contributed to $5M in 2024 and $3M in 2025 in revenue outcomes.</li>
+        <li>Developed customer segmentation strategies that drove 75% customer count growth.</li>
+        <li>Co-built an internal AI tool and deployed three AI agents to reduce manual processing time.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-company">C.C. Filson</span>
+        <span class="exp-date">01/2023 – 09/2023</span>
+      </div>
+      <p class="exp-role">Junior Master Data Analyst · Seattle, WA</p>
+      <ul class="exp-bullets">
+        <li>Developed shareholder-facing end-of-quarter reports across sales, inventory, and forecasting data.</li>
+        <li>Led ETL development integrating GA, AX, and Magento via FiveTran, improving inventory data accuracy by 15%.</li>
+        <li>Saved 40 hours monthly by migrating reports to Filson's cloud system.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-company">Amazon</span>
+        <span class="exp-date">04/2022 – 12/2022</span>
+      </div>
+      <p class="exp-role">Operations Area Manager · Kent, WA</p>
+      <ul class="exp-bullets">
+        <li>Improved department productivity 25% using Tableau, Excel Pivot Tables, and PowerBI analytics.</li>
+        <li>Built VBA macros to automate performance reporting, saving 32 hours monthly.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Skills -->
+  <p class="section-label">Skills</p>
+  <div class="skills">
+    <span class="skill">SQL</span>
+    <span class="skill">Python</span>
+    <span class="skill">PowerBI</span>
+    <span class="skill">Tableau</span>
+    <span class="skill">Metabase</span>
+    <span class="skill">Salesforce</span>
+    <span class="skill">KNIME</span>
+    <span class="skill">Streamlit</span>
+    <span class="skill">ETL</span>
+    <span class="skill">VBA</span>
+    <span class="skill">Google Analytics</span>
+    <span class="skill">Jira</span>
+  </div>
+
+  <div class="divider"></div>
+  <footer>david woo · seattle, wa · hosted on github pages</footer>
+
+</body>
+</html>
